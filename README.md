@@ -28,3 +28,11 @@ Se realizaron visualizaciones interesantes que ayuden a explicar el target.
 Se construyo un modelo sencillo (Machine Learning Baseline) para saber qué es lo peor que se puede hacer (archvio MLB)
 
 ## Parte III
+
+Se aplican otros modelos: CatBoost, XGBoost y se entrenó una GRU.
+
+Los modelos cumplen las siguientes condiciones:
+
+* Deben utilizar F1 score como métrica de validación.
+* Deben medirse solo en validación, no contra la competencia.
+* Deben ser reproducibles (correr el notebook varias veces no afecta al resultado).
