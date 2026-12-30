@@ -1,38 +1,31 @@
-# Consgina
+# Disaster Tweets Classification (NLP)
 
-En el repositorio se encuentan varios modelos para una competencia de Kaggle (https://www.kaggle.com/c/nlp-getting-started) de machine learning.
+Classifies tweets as describing a real disaster or not, for Kaggle's [NLP Getting Started](https://www.kaggle.com/competitions/nlp-getting-started) competition. **Best result: 0.82 F1 on Kaggle with CatBoost.**
 
-El dataset consta de una serie de tweets, para los cuales se informa:
+## Results
 
-* id - identificador único para cada tweet
+| Model | F1 (validation) | F1 (Kaggle) |
+|---|---|---|
+| Baseline | 0.743 | 0.755 |
+| XGBoost | 0.744 | 0.787 |
+| GRU (FastText embeddings) | 0.770 | 0.805 |
+| **CatBoost** | **0.794** | **0.819** |
 
-* text - el texto del tweet
+## Approach
 
-* location - ubicación desde donde fue enviado (podría no estar)
+1. **Exploratory analysis:** class balance, tweet length, keywords and location.
+2. **Feature engineering:** text features such as links, mentions, uppercase ratio and urgency words.
+3. **Modeling:** a baseline first, then XGBoost, CatBoost and a GRU network.
+4. **Evaluation:** F1 score, because the classes are imbalanced.
 
-* keyword - un keyword para el tweet (podría faltar)
+## Stack
 
-* target - en train.csv, indica si se trata de un desastre real (1) o no (0)
+Python · pandas · NumPy · scikit-learn · XGBoost · CatBoost · TensorFlow/Keras · Matplotlib · Seaborn
 
-Los submits con el resultado deben tener el formato:
+## Repository
 
-* Id: Un id numérico para identificar el tweet
-* target: 1 / 0 según se crea que el tweet se trata sobre un desastre real, o no.
+- `Competencia/visus.ipynb`: exploratory analysis and visualizations
+- `Competencia/models/`: one notebook per model
+- `Competencia/Informe.pdf`: full report (Spanish)
 
-## Parte I
-
-Se realizaron visualizaciones interesantes que ayuden a explicar el target.
-
-## Parte II
-
-Se construyo un modelo sencillo (Machine Learning Baseline) para saber qué es lo peor que se puede hacer (archvio MLB)
-
-## Parte III
-
-Se aplican otros modelos: CatBoost, XGBoost y se entrenó una GRU.
-
-Los modelos cumplen las siguientes condiciones:
-
-* Deben utilizar F1 score como métrica de validación.
-* Deben medirse solo en validación, no contra la competencia.
-* Deben ser reproducibles (correr el notebook varias veces no afecta al resultado).
+*Academic project, Data Science course, FIUBA (2025).*
